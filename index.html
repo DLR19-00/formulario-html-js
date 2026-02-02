@@ -1,0 +1,152 @@
+<!-- Autora:Diana Paola Dzib de la rosa -->
+ <!-- Matricula:240300725 -->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario con Validaciones</title>
+
+    <!-- CONEXIÓN AL CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<form id="formulario">
+
+    <h1>Formulario de Registro</h1>
+
+    <p>
+        Autora: Diana Paola Dzib de la Rosa <br>
+        Ingeniería en Datos e Inteligencia Organizacional
+    </p>
+
+    <!-- TEXTO -->
+    <label>Nombre completo:</label>
+    <input type="text" id="nombre">
+
+    <!-- EMAIL -->
+    <label>Correo electrónico:</label>
+    <input type="email" id="correo">
+
+    <!-- PASSWORD -->
+    <label>Contraseña:</label>
+    <input type="password" id="password">
+
+    <!-- NUMBER -->
+    <label>Edad:</label>
+    <input type="number" id="edad" min="18" max="99">
+
+    <!-- DATE -->
+    <label>Fecha de nacimiento:</label>
+    <input type="date" id="fecha">
+
+    <!-- TEL -->
+    <label>Teléfono (10 dígitos):</label>
+    <input type="tel" id="telefono">
+
+    <!-- SELECT -->
+    <label>Género:</label>
+    <select id="genero">
+        <option value="">Selecciona una opción</option>
+        <option>Femenino</option>
+        <option>Masculino</option>
+        <option>Otro</option>
+    </select>
+
+    <!-- RANGE -->
+    <label>Nivel de satisfacción (1 a 10):</label>
+    <input type="range" id="nivel" min="1" max="10">
+
+    <!-- CHECKBOX -->
+    <label>
+        <input type="checkbox" id="terminos">
+        Acepto los términos y condiciones
+    </label>
+
+    <!-- BOTÓN -->
+    <button type="button" onclick="validarFormulario()">
+        Enviar
+    </button>
+
+</form>
+
+<script>
+function validarFormulario() {
+
+    let nombre = document.getElementById("nombre").value;
+    let correo = document.getElementById("correo").value;
+    let password = document.getElementById("password").value;
+    let edad = document.getElementById("edad").value;
+    let fecha = document.getElementById("fecha").value;
+    let telefono = document.getElementById("telefono").value;
+    let genero = document.getElementById("genero").value;
+    let nivel = document.getElementById("nivel").value;
+    let terminos = document.getElementById("terminos").checked;
+
+    // VALIDACIONES BÁSICAS
+    if (nombre === "") {
+        alert("❌ Falta capturar el nombre");
+        return;
+    }
+
+    if (correo === "") {
+        alert("❌ Falta capturar el correo");
+        return;
+    }
+
+    // ✅ VALIDACIÓN DE CORREO CON @
+    if (!correo.includes("@")) {
+        alert("❌ El correo debe contener el símbolo @");
+        return;
+    }
+
+    if (password === "") {
+        alert("❌ Falta capturar la contraseña");
+        return;
+    }
+
+    if (edad === "" || edad < 18 || edad > 99) {
+        alert("❌ La edad debe estar entre 18 y 99 años");
+        return;
+    }
+
+    if (fecha === "") {
+        alert("❌ Falta capturar la fecha de nacimiento");
+        return;
+    }
+
+    // ✅ VALIDACIÓN TELÉFONO 10 DÍGITOS
+    if (telefono.length !== 10 || isNaN(telefono)) {
+        alert("❌ El teléfono debe tener exactamente 10 dígitos numéricos");
+        return;
+    }
+
+    if (!terminos) {
+        alert("❌ Debes aceptar los términos y condiciones");
+        return;
+    }
+
+    // ALERTA FINAL CON DATOS CAPTURADOS
+    alert(
+        "✅ DATOS CAPTURADOS:\n\n" +
+        "Nombre: " + nombre + "\n" +
+        "Correo: " + correo + "\n" +
+        "Edad: " + edad + "\n" +
+        "Fecha de nacimiento: " + fecha + "\n" +
+        "Teléfono: " + telefono + "\n" +
+        "Género: " + genero + "\n" +
+        "Nivel de satisfacción: " + nivel
+    );
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
